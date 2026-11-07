@@ -1,0 +1,3 @@
+# ~/.bash_profile -> dotfiles/bash/bash_profile
+# Login shells read this instead of ~/.bashrc; keep one source of truth.
+[ -f "$HOME/.bashrc" ] && . "$HOME/.bashrc"

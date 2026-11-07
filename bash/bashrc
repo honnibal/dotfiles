@@ -1,9 +1,55 @@
-export WORKON_HOME="/Users/matt/envs"
-export PYTHONPATH=/Library/Python/2.7/site-packages/
-source /usr/local/bin/virtualenvwrapper.sh
+# ~/.bashrc -> dotfiles/bash/bashrc
+#
+# Bash is the shell Claude Code agents use: CLAUDE_CODE_SHELL in
+# ~/.claude/settings.json points at ~/software/bash (bash 5.3, built from the
+# GNU source plus the official patches, since Homebrew here is x86 and can't
+# build it). Claude Code snapshots this file's environment for
+# every Bash tool call, so keep it fast, quiet and free of interactive hooks.
+# Interactive conveniences go in the guarded block at the bottom.
 
-### Added by the Heroku Toolbelt
-export PATH="/usr/local/heroku/bin:$PATH"
+# --- Environment (shared by interactive shells and agents) -----------------
 
-PERL_MB_OPT="--install_base \"/Users/matt/perl5\""; export PERL_MB_OPT;
-PERL_MM_OPT="INSTALL_BASE=/Users/matt/perl5"; export PERL_MM_OPT;
+# Cargo / rustup
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+
+# Google Cloud SDK
+[ -f "$HOME/software/google-cloud-sdk/path.bash.inc" ] && . "$HOME/software/google-cloud-sdk/path.bash.inc"
+
+# nvm (node)
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+
+# User-local binaries take precedence
+case ":$PATH:" in
+  *":$HOME/.local/bin:"*) ;;
+  *) export PATH="$HOME/.local/bin:$PATH" ;;
+esac
+
+# Re-activate an inherited virtualenv in subshells
+if [ -n "$VIRTUAL_ENV" ] && [ -e "$VIRTUAL_ENV/bin/activate" ]; then
+  . "$VIRTUAL_ENV/bin/activate"
+fi
+
+export SUDO_EDITOR="vim -u NONE"
+
+# Claude Code
+export ENABLE_LSP_TOOL=1
+
+# --- Interactive only (never inside Claude Code agents) --------------------
+
+case $- in
+  *i*) ;;
+  *) return 0 2>/dev/null || exit 0 ;;
+esac
+[ -n "$CLAUDECODE" ] && return 0
+
+[ -f "$HOME/software/google-cloud-sdk/completion.bash.inc" ] && . "$HOME/software/google-cloud-sdk/completion.bash.inc"
+[ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
+
+HISTCONTROL=ignoreboth
+shopt -s histappend checkwinsize
+
+if command -v atuin >/dev/null 2>&1; then
+  [ -f "$HOME/.bash-preexec.sh" ] && . "$HOME/.bash-preexec.sh"
+  eval "$(atuin init bash --disable-up-arrow)"
+fi
