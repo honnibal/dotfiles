@@ -12,6 +12,12 @@
 # Cargo / rustup
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
+# CUDA toolkit (Linux; libraries are registered via ld.so.conf.d)
+case ":$PATH:" in
+  *":/usr/local/cuda/bin:"*) ;;
+  *) [ -d /usr/local/cuda/bin ] && export PATH="/usr/local/cuda/bin:$PATH" ;;
+esac
+
 # Google Cloud SDK
 [ -f "$HOME/software/google-cloud-sdk/path.bash.inc" ] && . "$HOME/software/google-cloud-sdk/path.bash.inc"
 

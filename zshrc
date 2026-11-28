@@ -150,6 +150,9 @@ bindkey "^[OA" up-line-or-history
 bindkey "^[OB" down-line-or-history
 export PATH="$HOME/.local/bin:$PATH"
 
+# CUDA toolkit (Linux; libraries are registered via ld.so.conf.d)
+[ -d /usr/local/cuda/bin ] && export PATH="/usr/local/cuda/bin:$PATH"
+
 # Claude Code
 export ENABLE_LSP_TOOL=1
 
