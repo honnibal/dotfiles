@@ -79,6 +79,9 @@ if [[ -n $SSH_CONNECTION ]]; then
   export TERM=xterm-256color
 fi
 
+# Don't record commands prefixed with a space in history
+setopt HIST_IGNORE_SPACE
+
 # User configuration
 
 # export MANPATH="/usr/local/man:$MANPATH"
@@ -152,6 +155,9 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # CUDA toolkit (Linux; libraries are registered via ld.so.conf.d)
 [ -d /usr/local/cuda/bin ] && export PATH="/usr/local/cuda/bin:$PATH"
+
+# Use minimal vim for sudo editors (visudo, etc.)
+export SUDO_EDITOR="vim -u NONE"
 
 # Claude Code
 export ENABLE_LSP_TOOL=1
