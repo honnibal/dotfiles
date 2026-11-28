@@ -1,0 +1,10 @@
+# Installed by plugin managers (vim-plug, Vundle, tpm); not tracked
+vim/addons/*/
+vim/bundle/*/
+!vim/bundle/Vundle.vim/
+tmux/plugins/
+
+# Local oh-my-zsh custom dir (third-party themes with their own .git)
+oh-my-zsh/
+
+.DS_Store
