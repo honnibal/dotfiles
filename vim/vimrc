@@ -9,12 +9,14 @@ call vundle#begin()
 Plugin 'VundleVim/Vundle.vim'
 Plugin 'L9'
 Plugin 'vim-scripts/FuzzyFinder'
-Plugin 'tpop/vim-fugitive'
+Plugin 'tpope/vim-fugitive'
 Plugin 'voldikss/vim-floaterm'
 Plugin 'camspiers/lens.vim'
-Plugin 'fszymanski/deoplete-emoji'
-Plugin 'TaDaa/vimade'
-Plugin 'kevinhwang91/rnvimr', {'do': 'make sync'}
+"Plugin 'fszymanski/deoplete-emoji'  " Neovim only
+if !exists('$SUDO_USER')
+  Plugin 'TaDaa/vimade'
+endif
+"Plugin 'kevinhwang91/rnvimr', {'do': 'make sync'}  " Neovim only
 "Plugin 'tpope/vim-surround'
 Plugin 'gcmt/taboo.vim'
 Plugin 'mg979/vim-visual-multi'
@@ -106,7 +108,7 @@ set wrap
 set textwidth=79
 set formatoptions=qrn1
 set colorcolumn=79
-colorschem desert
+colorscheme desert
 
 " To  show special characters in Vim
 "set list
@@ -199,7 +201,7 @@ nnoremap <leader>m :!cd %:p:h && fab make
 " === Shortcuts from TheCedarPrince
 
 nnoremap   <leader>t   :FloatermNew<CR>
-tnoremap   <leader>t    <C-\><C-n>:FloatermNew --height=0.4 --width=0.98 --wintype=floating --position=bottom --autoclose=2
+tnoremap   <leader>t    <C-\><C-n>:FloatermNew --height=0.4 --width=0.98 --position=bottom --autoclose=2
 nnoremap   <leader>T    :FloatermPrev<CR>
 tnoremap   <leader>T    <C-\><C-n>:FloatermPrev<CR>
 nnoremap   <leader>y    :FloatermNext<CR>
@@ -265,25 +267,9 @@ nmap <leader>a <Esc>:Ack!
 syntax enable
 set background=dark
 
-""""""""""""""""""""""""""""""
-" RNVIMR
-""""""""""""""""""""""""""""""
-
-" Make Ranger replace Netrw and be the file explorer
-let g:rnvimr_ex_enable = 1
-
-" Make Ranger to be hidden after picking a file
-let g:rnvimr_enable_picker = 1
-
-" Customize the initial layout
-let g:rnvimr_layout = {
-            \ 'relative': 'editor',
-            \ 'width': float2nr(round(1.0 * &columns)),
-            \ 'height': float2nr(round(0.42 * &lines)),
-            \ 'col': float2nr(round(0.0 * &columns)),
-            \ 'row': float2nr(round(0.54 * &lines)),
-            \ 'style': 'minimal'
-            \ }
+" RNVIMR - disabled, Neovim only
+" let g:rnvimr_ex_enable = 1
+" let g:rnvimr_enable_picker = 1
 
 """"""""""""""""""""""""""""""
 " VIM-FLOATERM
